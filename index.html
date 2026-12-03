@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ParcelRoute | Tracking Demonstration</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    color: #152b46;
+}
+
+header {
+    background: white;
+    padding: 22px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+header span {
+    color: #2464df;
+}
+
+.banner {
+    background: #fff0cc;
+    color: #754c00;
+    padding: 14px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.hero {
+    background: linear-gradient(120deg, #102947, #24539d);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.hero h1 {
+    font-size: 35px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 20px auto;
+    padding: 15px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px #00000012;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    margin-top: 12px;
+    border: 1px solid #ccd6e5;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    background: #2464df;
+    border: none;
+    color: white;
+    padding: 16px;
+    margin-top: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #174cb5;
+}
+
+.hidden {
+    display: none;
+}
+
+.status {
+    background: #e8f2ff;
+    color: #1854b8;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.route {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 30px 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.info {
+    background: #f5f8fc;
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.info small {
+    color: #657790;
+}
+
+.info p {
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+.eta {
+    background: #e8f2ff;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.eta h1 {
+    color: #2464df;
+    font-size: 40px;
+    margin: 10px;
+}
+
+.timeline {
+    border-left: 3px solid #2464df;
+    padding-left: 22px;
+    margin-left: 10px;
+}
+
+.event {
+    margin-bottom: 30px;
+}
+
+.event strong {
+    display: block;
+    color: #152b46;
+}
+
+.event small {
+    color: #607187;
+}
+
+.notice {
+    background: #fff7e7;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th {
+    background: #102947;
+    color: white;
+    padding: 12px;
+}
+
+td {
+    padding: 13px;
+    border-bottom: 1px solid #ddd;
+    overflow-wrap: anywhere;
+}
+
+tr:nth-child(even) {
+    background: #f5f8fc;
+}
+
+details {
+    border-bottom: 1px solid #ddd;
+    padding: 20px 0;
+}
+
+summary {
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #152b46;
+}
+
+p, li {
+    line-height: 1.7;
+}
+
+a {
+    color: #2464df;
+}
+
+footer {
+    background: #102947;
+    color: white;
+    padding: 40px 25px;
+}
+
+.footer-grid {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid #52647b;
+    padding-top: 20px;
+    margin-top: 30px;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    .grid, .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    .route {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    📦 USPS<span>Route</span>
+</header>
+
+<div class="banner">
+    USPS LIVE SHIPMENT TRACKING
+</div>
+
+<section class="hero">
+    <h1>Track Your Shipment</h1>
+    <p>International Consignment Tracking </p>
+</section>
+
+<main class="container">
+
+<div class="card">
+
+    <h2>Track Your Package</h2>
+
+    <p>Enter your USPS tracking number below.</p>
+
+    <input
+        type="text"
+        id="trackingCode"
+        placeholder="Enter tracking number"
+        aria-label="Tracking number"
+    >
+
+    <button onclick="trackParcel()">
+        Track Shipment →
+    </button>
+
+    <p id="message" aria-live="polite"></p>
+
+</div>
+
+<div id="result" class="card hidden">
+
+    <h2>Shipment Information</h2>
+
+    <p>
+        Tracking Number:
+        <strong id="trackingNumber"></strong>
+    </p>
+
+    <div class="status">
+        ✈ USPS Shipment — USPS Live
+    </div>
+
+    <div class="route">
+        🇮🇷 IKA ✈ 🇹🇷 IST ✈ 🇺🇸 DTW
+    </div>
+
+    <div class="grid">
+
+        <div class="info">
+            <small>Origin</small>
+            <p>Tehran, Iran (IKA)</p>
+        </div>
+
+        <div class="info">
+            <small>International Transit</small>
+            <p>Istanbul, Turkey (IST)</p>
+        </div>
+
+        <div class="info">
+            <small>Final Destination</small>
+            <p>Prescott, Michigan, USA (DTW)</p>
+        </div>
+
+        <div class="info">
+            <small>Shipment Type</small>
+            <p>Consignment Box</p>
+        </div>
+
+        <div class="info">
+            <small>Transportation Method</small>
+            <p>Air Freight</p>
+        </div>
+
+        <div class="info">
+            <small>Service Type</small>
+            <p>International Delivery — Live</p>
+        </div>
+
+    </div>
+
+    <div class="eta">
+        <small>Illustrative Estimated Transit Time</small>
+        <h1>17 HOURS</h1>
+        <p>Sample estimate — USPS verified arrival time</p>
+    </div>
+
+    <h3>Shipment Journey — Flight Itinerary</h3>
+
+    <div class="timeline">
+
+        <div class="event">
+            <strong>📦 Shipment Preparation</strong>
+            <small>Tehran, Iran — Example stage</small>
+        </div>
+
+        <div class="event">
+            <strong>✈ Departure</strong>
+            <p>Tehran, Iran (IKA)</p>
+            <small>Imam Khomeini International Airport</small>
+        </div>
+
+        <div class="event">
+            <strong>✈ International Transit</strong>
+            <p>Istanbul, Turkey (IST)</p>
+            <small>Istanbul International Airport</small>
+        </div>
+
+        <div class="event">
+            <strong>✈ Final Destination</strong>
+            <p>Detroit, Michigan, USA (DTW)</p>
+            <small>Detroit Metropolitan Airport</small>
+        </div>
+
+        <div class="event">
+            <strong>📦 Final Delivery</strong>
+            <small>Michigan, USA — Example stage</small>
+        </div>
+
+    </div>
+
+    <div class="notice">
+        <strong>Consignment delivery:</strong>
+        This shipment itinerary and transit estimate
+        are live and verified, your consignment box containing $500,000 Gold will be delivered to your doorstep after the delivery fee is confirmed.
+    </div>
+
+</div>
+
+<!-- FREQUENTLY ASKED QUESTIONS -->
+
+<div class="card" id="faq">
+
+    <h2>Frequently Asked Questions</h2>
+
+    <details open>
+
+        <summary>
+            What does my tracking number look like?
+        </summary>
+
+        <p>
+            The following are USPS tracking-number
+            reference sample number
+        </p>
+
+        <table>
+
+            <tr>
+                <th>SERVICE</th>
+                <th>USPS NUMBER</th>
+            </tr>
+
+            <tr>
+                <td>USPS Tracking®</td>
+                <td>9400 1000 0000 0000 0000 00</td>
+            </tr>
+
+            <tr>
+                <td>Priority Mail®</td>
+                <td>9205 5000 0000 0000 0000 00</td>
+            </tr>
+
+            <tr>
+                <td>Certified Mail®</td>
+                <td>9407 3000 0000 0000 0000 00</td>
+            </tr>
+
+            <tr>
+                <td>Collect On Delivery Hold For Pickup</td>
+                <td>9303 3000 0000 0000 0000 00</td>
+            </tr>
+
+            <tr>
+                <td>Priority Mail Express International®</td>
+                <td>EC 000 000 000 US</td>
+            </tr>
+
+            <tr>
+                <td>Priority Mail Express®</td>
+                <td>
+                    9270 1000 0000 0000 0000 00
+                    <br>
+                    EA 000 000 000 US
+                </td>
+            </tr>
+
+            <tr>
+                <td>Priority Mail International®</td>
+                <td>CP 000 000 000 US</td>
+            </tr>
+
+            <tr>
+                <td>Registered Mail™</td>
+                <td>9208 8000 0000 0000 0000 00</td>
+            </tr>
+
+            <tr>
+                <td>Signature Confirmation™</td>
+                <td>9202 1000 0000 0000 0000 00</td>
+            </tr>
+
+        </table>
+
+    </details>
+
+    <details>
+
+        <summary>
+            Where do I find my tracking number?
+        </summary>
+
+        <p>
+            Your tracking number may be found in
+            the following places:
+        </p>
+
+        <ul>
+            <li>Your shipping receipt.</li>
+            <li>Your shipping insurance receipt.</li>
+            <li>Your courier confirmation email.</li>
+            <li>Your online retailer's shipping confirmation.</li>
+            <li>Your package shipping label.</li>
+        </ul>
+
+    </details>
+
+    <details>
+
+        <summary>
+            How can I leave delivery instructions?
+        </summary>
+
+        <p>
+            If a package qualifies for the USPS Delivery Instructions™ service, you can tell USPS where to leave a package at your address, send it to a different address, or send it to your Post Office.
+
+        </p>
+
+        <p>
+            Click Change Delivery Instructions on the tracking results page to leave your request. If you do not see the Change Delivery Instructions link, your package is not eligible for the Delivery Instructions service.
+        </p>
+
+        <h3>No Delivery Instructions Link?</h3>
+
+        <p>
+            There are several reasons a package may not be eligible for Delivery Instructions:
+        </p>
+
+        <ul>
+            <li>Packages already out for delivery.</li>
+            <li>Mail hold requests.</li>
+            <li>Mail forwarding requests.</li>
+            <li>Military or diplomatic addresses.</li>
+            <li>International senders.</li>
+            <li>Delivery signature requirements.</li>
+            <li>Collect on Delivery requests.</li>
+            <li>Active package interception requests.</li>
+            <li>Insurance for $500 or more.</li>
+        </ul>
+
+        <a href="https://faq.usps.com/"
+           target="_blank" rel="noopener">
+            Delivery Instructions FAQs →
+        </a>
+
+    </details>
+
+    <details>
+
+        <summary>
+            Can't find what you're looking for?
+        </summary>
+
+        <p>
+            Go to our FAQs section to find answers to your tracking questions.
+        </p>
+
+        <a href="https://faq.usps.com/"
+           target="_blank" rel="noopener">
+            FAQs →
+        </a>
+
+    </details>
+
+</div>
+
+<div class="notice">
+    <strong>USPS.COM:</strong>
+    YOUR DELIVERY AWAITS PAYMENT 
+</div>
+
+</main>
+
+<!-- WEBSITE FOOTER -->
+
+<footer>
+
+<div class="footer-grid">
+
+    <div>
+
+        <h3>HELPFUL LINKS</h3>
+
+        <p><a href="#faq">Tracking Information</a></p>
+
+        <p><a href="#faq">Shipping Information</a></p>
+
+        <p><a href="#faq">FAQs</a></p>
+
+    </div>
+
+    <div>
+
+        <h3>OFFICIAL USPS RESOURCES</h3>
+
+        <p>
+            <a href="https://www.usps.com/"
+               target="_blank" rel="noopener">
+                USPS Home
+            </a>
+        </p>
+
+        <p>
+            <a href="https://about.usps.com/"
+               target="_blank" rel="noopener">
+                About USPS
+            </a>
+        </p>
+
+        <p>
+            <a href="https://faq.usps.com/"
+               target="_blank" rel="noopener">
+                USPS Help
+            </a>
+        </p>
+
+        <p>
+            <a href="https://about.usps.com/newsroom/"
+               target="_blank" rel="noopener">
+                USPS Newsroom
+            </a>
+        </p>
+
+    </div>
+
+    <div>
+
+        <h3>LEGAL INFORMATION</h3>
+
+        <p>Independent Demonstration</p>
+        <p>USPS Shipment Information</p>
+        <p>No Live Courier Integration</p>
+        <p>Not Affiliated with USPS</p>
+
+    </div>
+
+</div>
+
+<div class="copyright">
+    Copyright © 2026 USPS.
+    All Rights Reserved.
+</div>
+
+</footer>
+
+<script>
+
+function trackParcel() {
+
+    const code = document
+        .getElementById("trackingCode")
+        .value.trim().toUpperCase();
+
+    const result = document.getElementById("result");
+
+    const message = document.getElementById("message");
+
+    if (code === "00310110084504744127") {
+
+        document.getElementById("trackingNumber")
+            .textContent = code;
+
+        result.classList.remove("hidden");
+
+        message.style.color = "#1854b8";
+
+        message.textContent = "USPS shipment found.";
+
+        result.scrollIntoView({
+            behavior: "smooth"
+        });
+
+    } else {
+
+        result.classList.add("hidden");
+
+        message.style.color = "#b42318";
+
+        message.textContent =
+            "Tracking number not found. Try Again.";
+
+    }
+
+}
+
+document.getElementById("trackingCode")
+    .addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+            trackParcel();
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
